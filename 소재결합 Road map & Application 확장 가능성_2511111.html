@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소재결합 Road map & Application 확장 가능성</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="bg-white">
+    <div class="min-h-screen p-8">
+        <div class="max-w-[1800px] mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <h1 class="text-6xl font-black mb-4 text-gray-900">소재결합 Road map & Application 확장 가능성</h1>
+                
+                <div class="mt-10 pb-8 border-b-2 border-gray-300">
+                    <p class="text-gray-400 leading-relaxed text-base">
+                        <span class="font-bold text-blue-600">Carbon-PU 벨트</span>를 시작으로 다양한 산업 분야를 목표로 신제품 개발을 진행하고 있습니다.<br/>
+                        각 응용 환경의 특성(온도, 압력, 화학적 노출 등)에 따라 본체 소재(PU, FKM, Silicon)와 심선 소재(Carbon, CNT)를 최적 조합하여,<br/>
+                        극한 환경에 대응 가능한 <span class="font-bold text-indigo-600">Carbon-FKM</span> 및 <span class="font-bold text-purple-600">CNT-Silicon</span> 벨트로 제품 라인업을 확장함으로써 극지·심해·우주 등 차세대 시장 진출을 목표로 하고 있습니다.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Stage Cards -->
+            <div class="grid grid-cols-3 gap-8 mb-16" id="stageCards"></div>
+
+            <!-- Applications Section -->
+            <div class="bg-gray-50 rounded-3xl p-10 border-2 border-gray-200">
+                <h2 class="text-4xl font-black text-center mb-10 text-gray-900">APPLICATION</h2>
+                <div id="applicationsSection"></div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center text-gray-500 text-sm mt-16">
+                <div class="h-px w-full bg-gradient-to-r from-transparent via-gray-300 to-transparent mb-6"></div>
+                <p>© 2025 Carbon-PU Belt Technology</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const detailsOpen = {};
+        let expandedApp = null;
+
+        const stages = [
+            {
+                id: 1,
+                title: "Carbon-PU Belt",
+                gradient: "from-blue-400 to-blue-500",
+                bgColor: "bg-blue-50",
+                borderColor: "border-blue-400",
+                specs: { body: "PU", temp: "-60~120℃", features: "내마모성", core: "Carbon", coreFeature: "인장강도" }
+            },
+            {
+                id: 2,
+                title: "Carbon-FKM Belt",
+                gradient: "from-indigo-600 to-indigo-700",
+                bgColor: "bg-indigo-50",
+                borderColor: "border-indigo-600",
+                specs: { body: "FKM", temp: "-40~250℃", features: "내화학성", core: "Carbon", coreFeature: "인장강도" }
+            },
+            {
+                id: 3,
+                title: "CNT-Silicon Belt",
+                gradient: "from-purple-600 to-purple-800",
+                bgColor: "bg-purple-50",
+                borderColor: "border-purple-600",
+                specs: { body: "Silicon", temp: "-100~350℃", features: "내한성", core: "CNT", coreFeature: "경량화" }
+            }
+        ];
+
+        const applications = {
+            1: [
+                { name: "물류/리프트", temp: "-20~80℃", img: "AFL.png", title: "물류/리프트용 타이밍벨트" },
+                { name: "화학 플랜트", temp: "30~120℃", img: "chemical_plant.png", title: "열교환기용 타이밍벨트" },
+                { name: "방산", temp: "-40~60℃", img: "defense.png", title: "지상 방산 로봇용 무한궤도 벨트" }
+            ],
+            2: [
+                { name: "극지", temp: "-60~30℃", img: "polar.png", title: "극지 연구기지 이송 시스템용 타이밍벨트" },
+                { name: "심해", temp: "2~25℃", img: "deepsea.png", title: "심해 케이블 매설용 트랙 트렌처 벨트" }
+            ],
+            3: [
+                { name: "우주", temp: "-150~120℃", img: "space.png", title: "인공위성 태양전지판·안테나 전개용 타이밍벨트" }
+            ]
+        };
+
+        const appDetails = {
+            "1-0": {
+                role: "지게차·산업 리프트의 기존 리프체인(leaf chain)과 스프로킷을 타이밍벨트+풀리로 대체하는 것을 목표로 하고 있습니다. 벨트는 슬립 없이 동기로 힘을 전달해 포크 높이 제어 정밀도를 높이고, 체인 대비 저소음·무윤활로 총유지비용(TCO)을 절감합니다.",
+                requirements: [
+                    "하중 내구성 확보: 정격 하중 및 동적 하중을 안전계수 5 이상으로 지지할 수 있는 인장강도 확보",
+                    "수명 보장: 반복 굽힘 하중 조건에서 10⁶회 이상 피로수명 유지",
+                    "정밀 제어: 포크 위치 반복정밀도 ±1 mm 이내, 슬립 없는 동기 제어 구현",
+                    "내환경성 확보: 0~120℃ 온도 범위 및 분진·오일 노출 환경에서도 물성 유지",
+                    "저소음·저진동 운전: 체인 대비 소음 30% 이상 감소, 진동 전달 최소화"
+                ]
+            },
+            "1-1": {
+                role: "열교환기용 타이밍벨트는 모터나 감속기에서 발생한 동력을 팬, 블로워, 혹은 댐퍼 구동축으로 전달하는 핵심 부품입니다. 주로 공랭식 열교환기(ACHE)의 팬 구동부나 다단 블로워 시스템에 적용되어 여러 축의 회전을 동기화하며, 슬립 없이 일정한 속도로 팬을 제어합니다. 진동 전달이 적고 소음이 낮아 냉각 효율 유지와 설비 안정성 확보에 유리합니다.",
+                requirements: [
+                    "내열·내식성 확보: 고온·습윤·부식성 환경에 적합한 소재 사용",
+                    "내진동·충격 설계: 팬 회전 시 발생하는 진동·충격 흡수 구조 설계",
+                    "저소음 구동: 치형 최적화, 풀리 정렬 및 텐션 균일화 설계",
+                    "동기 제어 정밀도: 슬립 방지, 장력 일정 유지로 팬 속도 편차 최소화"
+                ]
+            },
+            "1-2": {
+                role: "지상 방산 로봇용 미니 무한궤도는 전장 환경에서 바퀴 대신 사용되어, 거친 지형·모래·자갈·눈·진흙 등 복합 지면에서 주행 안정성을 확보하는 구동 시스템입니다. 로봇의 좌우에 각각 설치되어 전기 모터의 동력을 스프로킷→무한궤도로 전달하며, 특히 소형 자율주행 방산 로봇(정찰, 수색, 폭발물 제거, 보급용)에서 널리 사용됩니다.",
+                requirements: [
+                    "내충격성: 폭발 잔류파, 낙하 충격 등 외력에 대해 트랙 손상·탈락이 없어야 함",
+                    "접지력 확보: 경사로·모래·진흙 등 불균일 지면에서도 구동력 손실 없이 주행 가능",
+                    "내열·내한성: −40 ~ +120 ℃ 환경에서 재료물성 변화 없이 작동할 것",
+                    "정밀 제어성: 좌우 트랙 속도 편차 ±2 % 이내, 저속 주행 시 슬립 최소화",
+                    "저소음·저진동 구동: 전동 모터+벨트 드라이브 조합 시 소음 60 dB 이하 유지",
+                    "내마모·내오염성: 모래·오일·수분 노출 환경에서 장기 사용 가능할 것",
+                    "정비성·모듈화: 트랙 교체·장력 조정이 단시간(10 분 이내)에 가능하도록 모듈화 설계"
+                ]
+            },
+            "2-0": {
+                role: "남극 및 북극 연구 기지의 물자 이송 컨베이어, 제설 장비, 그리고 극한 환경 로봇의 구동 시스템에 사용됩니다. −40℃ 이하의 극저온 환경에서도 유연성과 인장강도를 유지하며, 빙하·눈·얼음 위에서도 슬립 없이 안정적으로 작동합니다.",
+                requirements: [
+                    "극저온 내구성: −40 ~ −60 ℃ 환경에서 취성 파괴 없이 유연성 유지",
+                    "내한성 소재: 저온에서도 탄성계수 변화 최소화 (FKM, 실리콘 고무 권장)",
+                    "내빙설성: 눈·얼음 축적 방지 표면처리, 결빙 시에도 구동 가능",
+                    "내UV·오존성: 극지 자외선 및 오존 노출에도 재질 열화 방지",
+                    "무윤활 구동: 저온에서 윤활유 경화 문제 회피, 건식 또는 고체윤활 방식 채택",
+                    "긴급 수리 가능성: 현지에서 간단한 공구로 교체 가능한 모듈 설계"
+                ]
+            },
+            "2-1": {
+                role: "심해 케이블 매설용 트랙 트렌처는 해저면을 따라 주행하면서 케이블을 일정 깊이로 매설하는 ROV(Remotely Operated Vehicle) 장비입니다. 이 장비의 이동부에는 무한궤도가 장착되어, 해저 지면의 모래·진흙·자갈 위에서도 안정적인 추진력을 제공합니다. 기존에는 금속 트랙 또는 유압 구동 방식이 주로 사용되었으나, 최근에는 전기모터 + 타이밍벨트 기반 무한궤도 시스템으로 전환이 진행되고 있습니다. 이를 통해 유압 오일 누출 위험이 제거되고, 해양 오염 방지와 정밀한 주행 제어가 가능해졌습니다.",
+                requirements: [
+                    "내수압성 확보: 수심 3,000m 환경에서 외압(30MPa)에도 구조 변형이나 누수 없이 구동 가능",
+                    "내식성·내염성 재질: 해수와 염분에 장기간 노출되어도 부식·열화 방지",
+                    "내마모성 트랙 표면: 해저 모래·자갈에 의한 마모에 견디며 일정한 마찰계수 유지",
+                    "저소음·정밀 제어 구동: 유압 대신 전기모터+벨트 구동으로 진동 및 소음 최소화",
+                    "오염 방지 구조: 윤활유 미사용, 실링·씰 구조로 해수 및 입자 혼입 차단",
+                    "정비 용이성: 해상 모선에서 벨트 교체 및 장력 조정이 단시간 내 수행 가능"
+                ]
+            },
+            "3-0": {
+                role: "타이밍벨트는 궤도 진입 후 접혀 있는 태양전지판(SA)이나 안테나를 정해진 각도로 전개시키는 구동 장치입니다. 모터의 회전력을 벨트–풀리 시스템을 통해 좌·우 패널로 동기 전달하여 슬립 없이 균일한 전개를 수행합니다. 기어·체인보다 가볍고 백래시가 적어, 정밀 각도 제어와 진동 억제에 유리합니다.",
+                requirements: [
+                    "열·진공 환경 내구성: −120 ~ +120 °C, 진공·방사선 조건에서도 물성 안정 유지",
+                    "정밀 동기 전개: 좌우 전개각 오차 ±0.2° 이내, 백래시 최소화",
+                    "저아웃가스 재질: TML < 1.0%, CVCM < 0.1% 수준 (PTFE·PEEK·금속벨트 권장)",
+                    "내진동·충격성: 발사 진동 및 분리 충격 후 기능 이상 없을 것",
+                    "무윤활 건식 구동: 액체윤활 불허, MoS2 등 고체윤활 가능",
+                    "전개 안전성: 듀얼벨트 또는 기계식 락으로 전개 실패·낙하 방지"
+                ]
+            }
+        };
+
+        function scrollToApp(stageId, appIdx) {
+            expandedApp = `${stageId}-${appIdx}`;
+            renderApplications();
+            setTimeout(() => {
+                const element = document.getElementById(`app-${stageId}-${appIdx}`);
+                if (element) element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        function toggleApp(stageId, appIdx) {
+            const key = `${stageId}-${appIdx}`;
+            expandedApp = expandedApp === key ? null : key;
+            renderApplications();
+        }
+
+        function toggleDetails(key) {
+            detailsOpen[key] = !detailsOpen[key];
+            const detailsDiv = document.getElementById(key + '-details');
+            const toggleSpan = document.getElementById(key + '-toggle');
+            
+            if (detailsOpen[key]) {
+                detailsDiv.classList.remove('hidden');
+                toggleSpan.textContent = '▲ 상세보기';
+            } else {
+                detailsDiv.classList.add('hidden');
+                toggleSpan.textContent = '▼ 상세보기';
+            }
+        }
+
+        function renderStageCards() {
+            const container = document.getElementById('stageCards');
+            container.innerHTML = stages.map((stage, idx) => `
+                <div class="relative group h-full">
+                    <div class="${stage.bgColor} rounded-3xl overflow-hidden border-2 ${stage.borderColor} hover:shadow-2xl transition-all duration-500 hover:scale-105 h-full flex flex-col">
+                        <div class="absolute -top-4 -left-4 w-16 h-16 bg-gradient-to-br ${stage.gradient} rounded-full flex items-center justify-center text-2xl font-black shadow-lg z-10 text-white">
+                            ${stage.id}
+                        </div>
+                        <div class="p-6 flex flex-col flex-1">
+                            <h2 class="text-2xl font-bold mb-6 text-gray-900 mt-4">${stage.title}</h2>
+                            <div class="space-y-4 mb-6">
+                                <div class="bg-white rounded-xl border-2 border-gray-200 overflow-hidden">
+                                    <button onclick="toggleDetails('body-${stage.id}')" class="w-full p-4 text-left hover:bg-blue-50 cursor-pointer">
+                                        <div class="text-xs text-gray-500 mb-2 font-bold flex items-center justify-between">
+                                            <span>본체</span>
+                                            <span class="text-xs font-bold ${stage.id === 1 ? 'text-blue-600' : stage.id === 2 ? 'text-indigo-600' : 'text-purple-600'}" id="body-${stage.id}-toggle">▼ 상세보기</span>
+                                        </div>
+                                        <div class="flex items-center gap-3 flex-wrap">
+                                            <div class="font-bold text-gray-900 text-lg">${stage.specs.body}</div>
+                                            <div class="h-4 w-px bg-gray-300"></div>
+                                            <div class="text-sm text-gray-700">${stage.specs.temp}</div>
+                                            <div class="h-4 w-px bg-gray-300"></div>
+                                            <div class="text-sm font-semibold bg-gradient-to-r ${stage.gradient} bg-clip-text text-transparent">
+                                                ${stage.specs.features} ↑
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <div id="body-${stage.id}-details" class="hidden"></div>
+                                </div>
+                                <div class="bg-white rounded-xl p-4 border-2 border-gray-200 overflow-hidden">
+                                    <button onclick="toggleDetails('core-${stage.id}')" class="w-full text-left hover:bg-purple-50 cursor-pointer">
+                                        <div class="text-xs text-gray-500 mb-2 font-bold flex items-center justify-between">
+                                            <span>심선</span>
+                                            <span class="text-xs font-bold ${stage.id === 1 ? 'text-blue-600' : stage.id === 2 ? 'text-indigo-600' : 'text-purple-600'}" id="core-${stage.id}-toggle">▼ 상세보기</span>
+                                        </div>
+                                        <div class="flex items-center gap-3">
+                                            <div class="font-bold text-gray-900 text-lg">${stage.specs.core}</div>
+                                            <div class="h-4 w-px bg-gray-300"></div>
+                                            <div class="text-sm font-semibold bg-gradient-to-r ${stage.gradient} bg-clip-text text-transparent">
+                                                ${stage.specs.coreFeature} ↑
+                                            </div>
+                                        </div>
+                                    </button>
+                                    <div id="core-${stage.id}-details" class="hidden"></div>
+                                </div>
+                            </div>
+                            <div class="flex-1 flex flex-col">
+                                <h3 class="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wider">Applications</h3>
+                                <div class="space-y-2">
+                                    ${applications[stage.id].map((app, appIdx) => `
+                                        <button onclick="scrollToApp(${stage.id}, ${appIdx})" class="w-full text-left px-3 py-3 rounded-lg bg-gradient-to-r ${stage.gradient} text-white hover:shadow-md transition-all cursor-pointer">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-medium text-sm">${app.name}</span>
+                                                <span class="text-xs font-bold opacity-90 bg-white bg-opacity-20 px-2 py-1 rounded">${app.temp}</span>
+                                            </div>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    ${idx < stages.length - 1 ? '<div class="absolute top-1/2 -right-4 w-8 h-0.5 bg-gradient-to-r from-gray-300 to-transparent z-20"></div>' : ''}
+                </div>
+            `).join('');
+            
+            initializeDetails();
+        }
+
+        function initializeDetails() {
+            // PU 상세 표
+            document.getElementById('body-1-details').innerHTML = `
+                <div class="border-t-2 border-blue-300 bg-white p-4">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-blue-500 to-blue-600">
+                                    <th class="text-left py-2 px-2 font-bold text-white border border-blue-400">구분</th>
+                                    <th class="text-center py-2 px-2 font-bold text-white border border-blue-400">Millable PU</th>
+                                    <th class="text-center py-2 px-2 font-bold text-white border border-blue-400">Casting PU</th>
+                                    <th class="text-center py-2 px-2 font-bold text-white border border-blue-400">TPU</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-700">
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">형태</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">고체</td>
+                                    <td class="py-2 px-2 text-center">액체 주조</td>
+                                    <td class="py-2 px-2 text-center">압출</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">가공방식</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">고무 장비</td>
+                                    <td class="py-2 px-2 text-center">금형 주입</td>
+                                    <td class="py-2 px-2 text-center">압출 성형</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">설비 비용</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">없음</td>
+                                    <td class="py-2 px-2 text-center">높음</td>
+                                    <td class="py-2 px-2 text-center">높음</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">특성</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">열경화</td>
+                                    <td class="py-2 px-2 text-center">열경화</td>
+                                    <td class="py-2 px-2 text-center">열가소</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">구조</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">3차원</td>
+                                    <td class="py-2 px-2 text-center">3차원</td>
+                                    <td class="py-2 px-2 text-center">선형</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">재가공</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">불가</td>
+                                    <td class="py-2 px-2 text-center">불가</td>
+                                    <td class="py-2 px-2 text-center">가능</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-2 font-semibold bg-gray-100">내열성</td>
+                                    <td class="py-2 px-2 text-center bg-blue-100 font-bold text-blue-900 border-l border-r border-blue-300">높음</td>
+                                    <td class="py-2 px-2 text-center">높음</td>
+                                    <td class="py-2 px-2 text-center">낮음</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+
+            // FKM 상세 표
+            document.getElementById('body-2-details').innerHTML = `
+                <div class="border-t-2 border-indigo-300 bg-white p-4">
+                    <p class="text-sm text-gray-700 mb-3 font-semibold">Vinylidene Fluoride(VDF) 와 Hexafluoropropylene(HFP) 등을 공중합한 불소계 합성고무</p>
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-indigo-600 to-indigo-700">
+                                <th class="text-left py-2 px-3 font-bold text-white border border-indigo-500">항목</th>
+                                <th class="text-left py-2 px-3 font-bold text-white border border-indigo-500">설명</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-indigo-100 whitespace-nowrap">적용 온도 범위</td>
+                                <td class="py-2 px-3 bg-white">−40 ~ +250 °C</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-indigo-100 whitespace-nowrap">내화학성 / 내유성</td>
+                                <td class="py-2 px-3 bg-white">대부분의 오일, 용제, 연료에 불활성</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-indigo-100">내열성</td>
+                                <td class="py-2 px-3 bg-white">장시간 고온에서도 경화·열화 적음</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-indigo-100 whitespace-nowrap">내후성 / 내오존성</td>
+                                <td class="py-2 px-3 bg-white">자외선, 산화, 오존에 안정</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-indigo-100">기계적 안정성</td>
+                                <td class="py-2 px-3 bg-white">압축영구변형 작아 씰링 유지력 우수</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Silicon 상세 표
+            document.getElementById('body-3-details').innerHTML = `
+                <div class="border-t-2 border-purple-300 bg-white p-4">
+                    <p class="text-sm text-gray-700 mb-3 font-semibold">실록산 결합을 기본으로 한 무기계 합성고무</p>
+                    <table class="w-full text-xs border-collapse">
+                        <thead>
+                            <tr class="bg-gradient-to-r from-purple-600 to-purple-800">
+                                <th class="text-left py-2 px-3 font-bold text-white border border-purple-500">항목</th>
+                                <th class="text-left py-2 px-3 font-bold text-white border border-purple-500">설명</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-700">
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-purple-100 whitespace-nowrap">적용 온도 범위</td>
+                                <td class="py-2 px-3 bg-white">−100 ~ +350 °C</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-purple-100">전기 절연성</td>
+                                <td class="py-2 px-3 bg-white">매우 우수</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-purple-100 whitespace-nowrap">내후성 / 내오존성</td>
+                                <td class="py-2 px-3 bg-white">자외선·산화·습기에 거의 영향 없음</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-purple-100">화학적 안정성</td>
+                                <td class="py-2 px-3 bg-white">무취·무독·비반응성</td>
+                            </tr>
+                            <tr class="border border-gray-300">
+                                <td class="py-2 px-3 font-semibold bg-purple-100">유연성 유지</td>
+                                <td class="py-2 px-3 bg-white">극저온에서도 탄성 보존 우수</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Carbon 심선 상세
+            const carbonDetails = `
+                <div class="border-t-2 mt-4 pt-4 bg-white">
+                    <div class="bg-gray-50 rounded-xl p-4 space-y-3">
+                        <div class="flex gap-3">
+                            <div class="font-bold text-sm shrink-0">•</div>
+                            <div>
+                                <span class="font-bold text-gray-900 text-sm">우수한 탄성계수:</span>
+                                <span class="text-gray-700 ml-1 text-sm">탄소섬유는 유리섬유보다 약 3배 이상 높은 탄성계수를 가져 더 단단하고 뒤틀림과 신율이 낮습니다.</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="font-bold text-sm shrink-0">•</div>
+                            <div>
+                                <span class="font-bold text-gray-900 text-sm">저신율 구조:</span>
+                                <span class="text-gray-700 ml-1 text-sm">고속 회전 시에도 피치 변화가 최소화되어 진동과 소음이 효과적으로 억제됩니다.</span>
+                            </div>
+                        </div>
+                        <div class="flex gap-3">
+                            <div class="font-bold text-sm shrink-0">•</div>
+                            <div>
+                                <span class="font-bold text-gray-900 text-sm">장기 안정성:</span>
+                                <span class="text-gray-700 ml-1 text-sm">고속 장비 및 고하중 환경에서도 장시간 정밀성을 유지하여 신뢰성이 필요한 분야에 적합합니다.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('core-1-details').innerHTML = carbonDetails.replace('border-t-2 mt-4 pt-4', 'border-t-2 border-blue-300 mt-4 pt-4');
+            document.getElementById('core-2-details').innerHTML = carbonDetails.replace('border-t-2 mt-4 pt-4', 'border-t-2 border-indigo-300 mt-4 pt-4');
+
+            // CNT 심선 상세
+            document.getElementById('core-3-details').innerHTML = `
+                <div class="border-t-2 border-purple-300 bg-white p-4 mt-4">
+                    <div class="bg-purple-50 rounded-xl p-4 mb-4">
+                        <ul class="space-y-2 text-sm text-gray-700">
+                            <li class="flex gap-2">
+                                <span class="text-purple-500 shrink-0">•</span>
+                                <span>탄소나노튜브(CNT)를 섬유 형태로 집속·연속 방사하여 꼬은 차세대 인장용 보강재</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-purple-500 shrink-0">•</span>
+                                <span>카본 코드의 강도와 내구성을 유지하면서도, 무게를 줄이고 기능성을 부여한 고성능 소재</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 rounded-xl p-4">
+                        <table class="w-full text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-gradient-to-r from-purple-600 to-purple-700">
+                                    <th class="text-left py-2 px-3 font-bold text-white border border-purple-500">항목</th>
+                                    <th class="text-left py-2 px-3 font-bold text-white border border-purple-500">설명</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-gray-700">
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-3 font-semibold bg-purple-100">경량화</td>
+                                    <td class="py-2 px-3 bg-white">비중 약 1.3~1.4, 카본 코드보다 약 30% 이상 가벼움</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-3 font-semibold bg-purple-100">유연성</td>
+                                    <td class="py-2 px-3 bg-white">모듈러스 낮고 굴곡 순응성 우수</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-3 font-semibold bg-purple-100">도전성</td>
+                                    <td class="py-2 px-3 bg-white">전기전도성 우수, 정전기 방지</td>
+                                </tr>
+                                <tr class="border border-gray-300">
+                                    <td class="py-2 px-3 font-semibold bg-purple-100">내피로성</td>
+                                    <td class="py-2 px-3 bg-white">반복 굴곡 시 구조 파손 거의 없음</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderApplications() {
+            const container = document.getElementById('applicationsSection');
+            container.innerHTML = stages.map(stage => `
+                <div class="mb-12 last:mb-0">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br ${stage.gradient} rounded-xl flex items-center justify-center font-black text-xl text-white">${stage.id}</div>
+                        <h3 class="text-2xl font-bold text-gray-900">${stage.title}</h3>
+                    </div>
+                    <div class="space-y-4">
+                        ${applications[stage.id].map((app, idx) => {
+                            const key = `${stage.id}-${idx}`;
+                            const isExpanded = expandedApp === key;
+                            const detail = appDetails[key];
+                            return `
+                                <div id="app-${stage.id}-${idx}" class="bg-white rounded-2xl border-2 border-gray-200 overflow-hidden hover:border-gray-300 transition-all">
+                                    <button onclick="toggleApp(${stage.id}, ${idx})" class="w-full flex items-center justify-between p-5 hover:bg-gray-50 transition-all group">
+                                        <div class="flex items-center gap-4">
+                                            <span class="font-bold text-lg text-gray-900">${app.name}</span>
+                                            <span class="text-sm font-medium px-3 py-1 rounded-full bg-gradient-to-r ${stage.gradient} text-white">${app.temp}</span>
+                                        </div>
+                                        <div class="p-2 rounded-lg bg-gradient-to-r ${stage.gradient}">
+                                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${isExpanded ? 'M5 15l7-7 7 7' : 'M19 9l-7 7-7-7'}"></path>
+                                            </svg>
+                                        </div>
+                                    </button>
+                                    ${isExpanded ? `
+                                        <div class="border-t-2 border-gray-200 p-6">
+                                            <div class="bg-gray-50 rounded-xl p-6">
+                                                <h4 class="text-2xl font-bold text-gray-900 mb-6">${app.title}</h4>
+                                                <div class="flex gap-6">
+                                                    <div class="w-80 flex-shrink-0">
+                                                        <div class="bg-white rounded-lg border-2 border-gray-200 p-4">
+                                                            <img src="${app.img}" alt="${app.title}" class="w-full h-auto object-contain rounded">
+                                                        </div>
+                                                    </div>
+                                                    <div class="flex-1">
+                                                        <div class="mb-6">
+                                                            <h5 class="text-lg font-bold text-gray-900 mb-3">🛠 역할</h5>
+                                                            <p class="text-gray-700 leading-relaxed text-base">${detail.role}</p>
+                                                        </div>
+                                                        <div>
+                                                            <h5 class="text-lg font-bold text-gray-900 mb-3">⚙ 요구사항</h5>
+                                                            <ul class="space-y-2">
+                                                                ${detail.requirements.map(req => `
+                                                                    <li class="text-gray-700 text-base flex gap-2">
+                                                                        <span class="text-gray-400">•</span>
+                                                                        <span>${req}</span>
+                                                                    </li>
+                                                                `).join('')}
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        renderStageCards();
+        renderApplications();
+    </script>
+</body>
+</html>
